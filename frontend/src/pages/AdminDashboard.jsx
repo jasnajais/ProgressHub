@@ -458,7 +458,7 @@ const AdminDashboard = () => {
                         </TableCell>
                         <TableCell>
                           <Chip
-                            label={task.status.toUpperCase()}
+                              label={(task.status || 'pending').toUpperCase()}
                             color={getStatusColor(task.status)}
                             size="small"
                             sx={{ fontWeight: 700, fontSize: '0.7rem' }}
@@ -504,7 +504,7 @@ const AdminDashboard = () => {
                         <TableCell>{log.checkOutTime ? new Date(log.checkOutTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '-'}</TableCell>
                         <TableCell>
                           <Chip
-                            label={log.status.toUpperCase()}
+                              label={(log.status || 'unknown').toUpperCase()}
                             size="small"
                             className={log.status === 'on-time' ? 'pulse-on-time' : 'pulse-late'}
                             sx={{

@@ -330,7 +330,7 @@ const EmployeeDashboard = () => {
                             </Typography>
                           </Box>
                           <Chip
-                            label={log.status.toUpperCase()}
+                              label={(log.status || 'unknown').toUpperCase()}
                             size="small"
                             sx={{
                               fontSize: '0.65rem',
@@ -375,7 +375,7 @@ const EmployeeDashboard = () => {
                         </TableCell>
                         <TableCell>
                           <Chip
-                            label={task.status.toUpperCase()}
+                              label={(task.status || 'pending').toUpperCase()}
                             color={getStatusColor(task.status)}
                             size="small"
                             sx={{ fontWeight: 700, fontSize: '0.7rem' }}
