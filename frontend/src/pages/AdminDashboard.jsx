@@ -91,7 +91,7 @@ const AdminDashboard = () => {
   const fetchEmployees = async () => {
     try {
       const res = await axios.get(`${API_URL}/employees`);
-      setEmployees(res.data);
+      setEmployees(Array.isArray(res.data) ? res.data : []);
     } catch (err) {
       setError('Failed to fetch employees');
     }
@@ -100,7 +100,7 @@ const AdminDashboard = () => {
   const fetchTasks = async () => {
     try {
       const res = await axios.get(`${API_URL}/tasks`);
-      setTasks(res.data);
+      setTasks(Array.isArray(res.data) ? res.data : []);
     } catch (err) {
       setError('Failed to fetch tasks');
     }
@@ -109,7 +109,7 @@ const AdminDashboard = () => {
   const fetchAttendance = async () => {
     try {
       const res = await axios.get(`${API_URL}/attendance`);
-      setAttendance(res.data);
+      setAttendance(Array.isArray(res.data) ? res.data : []);
     } catch (err) {
       setError('Failed to fetch attendance logs');
     }
@@ -118,7 +118,7 @@ const AdminDashboard = () => {
   const fetchReports = async () => {
     try {
       const res = await axios.get(`${API_URL}/reports`);
-      setReports(res.data);
+      setReports(Array.isArray(res.data) ? res.data : []);
     } catch (err) {
       setError('Failed to fetch work reports');
     }

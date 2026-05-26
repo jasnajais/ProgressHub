@@ -20,10 +20,10 @@ const loadFromDB = () => {
     db.all("SELECT key, value FROM data_store", [], (err, rows) => {
       if (err) return reject(err);
       rows.forEach(row => {
-        if (row.key === 'users') users = JSON.parse(row.value || '[]');
-        if (row.key === 'tasks') tasks = JSON.parse(row.value || '[]');
-        if (row.key === 'attendances') attendances = JSON.parse(row.value || '[]');
-        if (row.key === 'reports') reports = JSON.parse(row.value || '[]');
+        if (row.key === 'users') { users.length = 0; users.push(...JSON.parse(row.value || '[]')); }
+        if (row.key === 'tasks') { tasks.length = 0; tasks.push(...JSON.parse(row.value || '[]')); }
+        if (row.key === 'attendances') { attendances.length = 0; attendances.push(...JSON.parse(row.value || '[]')); }
+        if (row.key === 'reports') { reports.length = 0; reports.push(...JSON.parse(row.value || '[]')); }
       });
       resolve();
     });
