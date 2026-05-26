@@ -98,7 +98,7 @@ const EmployeeDashboard = () => {
   const fetchTasks = async () => {
     try {
       const res = await axios.get(`${API_URL}/tasks`);
-      setTasks(res.data);
+      setTasks(Array.isArray(res.data) ? res.data : []);
     } catch (err) {
       setError('Failed to load tasks');
     }
@@ -107,7 +107,7 @@ const EmployeeDashboard = () => {
   const fetchAttendanceLogs = async () => {
     try {
       const res = await axios.get(`${API_URL}/attendance`);
-      setAttendanceLogs(res.data);
+      setAttendanceLogs(Array.isArray(res.data) ? res.data : []);
     } catch (err) {
       console.error('Error fetching logs:', err.message);
     }
@@ -116,7 +116,7 @@ const EmployeeDashboard = () => {
   const fetchReportLogs = async () => {
     try {
       const res = await axios.get(`${API_URL}/reports`);
-      setReportLogs(res.data);
+      setReportLogs(Array.isArray(res.data) ? res.data : []);
     } catch (err) {
       console.error('Error fetching report logs:', err.message);
     }
